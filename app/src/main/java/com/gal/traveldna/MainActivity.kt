@@ -17,7 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gal.traveldna.ui.home.HomeScreen
+
+import com.gal.traveldna.ui.profileSetup.ProfileSetupScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -25,8 +26,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
+            ProfileSetupScreen()
 
-            HomeScreen()
+
 
         }
     }
@@ -34,9 +36,10 @@ class MainActivity : ComponentActivity() {
 
 
 
+
 @Preview(showBackground = true)
 @Composable
 fun MyScreenPreview() {
 
-HomeScreen()
+    ProfileSetupScreen()
 }
