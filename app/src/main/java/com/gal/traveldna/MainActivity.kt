@@ -18,7 +18,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-import com.gal.traveldna.ui.profileSetup.ProfileSetupScreen
+import com.gal.traveldna.ui.profileSetup.ProfileSetupScreen1
+import com.gal.traveldna.navigation.AppNavigation
 
 class MainActivity : ComponentActivity() {
 
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            ProfileSetupScreen()
+            AppNavigation()
 
 
 
@@ -41,5 +42,5 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MyScreenPreview() {
 
-    ProfileSetupScreen()
+    AppNavigation()
 }

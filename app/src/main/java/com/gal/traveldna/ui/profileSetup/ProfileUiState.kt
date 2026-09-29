@@ -20,7 +20,7 @@ data class ProfileUiState(
     val nightlife: Int = 3,
     val culture: Int = 3,
     val photography: Int = 3,
-    val difficulty: Difficulty= Difficulty.MEDIUM
-
+    val difficulty: Difficulty= Difficulty.MEDIUM,
+    val currentStep:Int=1
 
 )

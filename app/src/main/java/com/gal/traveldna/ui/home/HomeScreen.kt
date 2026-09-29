@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,10 +22,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,25 +36,57 @@ import com.gal.traveldna.model.Difficulty
 import com.gal.traveldna.model.TripStyle
 
 
+
+/**
+ * Displays the main home screen of the TravelDNA application.
+ *
+ * This screen allows the user to describe the type of trip they currently
+ * want to create. It displays several selectable trip styles, such as water,
+ * adventure, relaxation, food and wine, culture, and surprise.
+ *
+ * Multiple trip styles can be selected at the same time. The currently
+ * selected styles are read from [uiState], while changes are reported through
+ * [onStyleChange].
+ *
+ * The screen also allows the user to choose a requested trip difficulty.
+ * The selected difficulty is read from [uiState] and changes are reported
+ * through [onDifficultyChange].
+ *
+ * Additional callbacks are provided for destination, duration, travelers,
+ * and budget so that these inputs can be connected to the same
+ * [HomeUiState] as the screen is expanded.
+ *
+ * The layout direction is explicitly set to left-to-right so that the
+ * application keeps its English layout even when the Android device is
+ * configured to use a right-to-left language.
+ *
+ * @param uiState The current state of the home screen, containing the user's
+ * current trip preferences and selections.
+ * @param onStyleChange Callback invoked when the user selects or deselects
+ * a [TripStyle].
+ * @param onDifficultyChange Callback invoked when the requested
+ * [Difficulty] changes.
+ * @param onDestinationChange Callback invoked when the trip destination changes.
+ * @param onDurationChange Callback invoked when the requested trip duration changes.
+ * @param onTravelerChange Callback invoked when a traveler is added to the trip.
+ * @param onBudgetChange Callback invoked when the trip budget changes.
+ * @param onExplore Callback invoked when the user presses the Explore button.
+ */
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    uiState: HomeUiState,
+    onStyleChange: (TripStyle) -> Unit,
+    onDifficultyChange: (Difficulty?) -> Unit,
+    onDestinationChange: (String) -> Unit,
+    onDurationChange: (Int) -> Unit,
+    onTravelerChange: (String) -> Unit,
+    onBudgetChange:(Int?) ->Unit,
 
-    var selectedStyles by remember {
-        mutableStateOf(setOf<TripStyle>())
-    }
+    onExplore: () -> Unit) {
 
-    var difficulty by remember {
-        mutableStateOf(Difficulty.MEDIUM)
-    }
 
-    fun toggleStyle(style: TripStyle) {
-        selectedStyles =
-            if (style in selectedStyles) {
-                selectedStyles - style
-            } else {
-                selectedStyles + style
-            }
-    }
+
+
 
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr
@@ -112,19 +141,21 @@ fun HomeScreen() {
 
                     TripStyleChip(
                         text = "💧 Water",
-                        isSelected = TripStyle.WATER in selectedStyles,
+                        isSelected = TripStyle.WATER in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.WATER)
+                            onStyleChange(TripStyle.WATER)
                         },
                         modifier = Modifier.weight(1f)
                     )
 
                     TripStyleChip(
                         text = "🥾 Adventure",
-                        isSelected = TripStyle.ADVENTURE in selectedStyles,
+                        isSelected = TripStyle.ADVENTURE in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.ADVENTURE)
-                        },
+                            onStyleChange(TripStyle.ADVENTURE)
+                        }
+
+                        ,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -136,18 +167,18 @@ fun HomeScreen() {
 
                     TripStyleChip(
                         text = "😴 Relax",
-                        isSelected = TripStyle.RELAX in selectedStyles,
+                        isSelected = TripStyle.RELAX in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.RELAX)
+                            onStyleChange(TripStyle.RELAX)
                         },
                         modifier = Modifier.weight(1f)
                     )
 
                     TripStyleChip(
                         text = "🍷 Food & Wine",
-                        isSelected = TripStyle.FOOD_WINE in selectedStyles,
+                        isSelected = TripStyle.FOOD_WINE in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.FOOD_WINE)
+                            onStyleChange(TripStyle.FOOD_WINE)
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -160,17 +191,17 @@ fun HomeScreen() {
 
                     TripStyleChip(
                         text = "\uD83C\uDFDB Culture",
-                        isSelected = TripStyle.CULTURE in selectedStyles,
+                        isSelected = TripStyle.CULTURE in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.CULTURE)
+                            onStyleChange(TripStyle.CULTURE)
                         },
                         modifier = Modifier.weight(1f)
                     )
                     TripStyleChip(
                         text = "\uD83C\uDFB2 Surprise",
-                        isSelected = TripStyle.SURPRISE in selectedStyles,
+                        isSelected = TripStyle.SURPRISE in uiState.selectedStyles,
                         onClick = {
-                            toggleStyle(TripStyle.SURPRISE)
+                            onStyleChange(TripStyle.SURPRISE)
                         },
                         modifier = Modifier.weight(1f)
                     )
@@ -186,9 +217,9 @@ fun HomeScreen() {
 
                     SegmentedButton(
 
-                        selected = difficulty == Difficulty.EASY,
+                        selected = uiState.requestedDifficulty == Difficulty.EASY,
                         onClick = {
-                            difficulty = Difficulty.EASY
+                            onDifficultyChange(Difficulty.EASY)
                         },
                         shape = SegmentedButtonDefaults.itemShape(
                             index = 0,
@@ -199,9 +230,9 @@ fun HomeScreen() {
                     }
 
                     SegmentedButton(
-                        selected = difficulty == Difficulty.MEDIUM,
+                        selected = uiState.requestedDifficulty == Difficulty.MEDIUM,
                         onClick = {
-                            difficulty = Difficulty.MEDIUM
+                            onDifficultyChange(Difficulty.MEDIUM)
                         },
                         shape = SegmentedButtonDefaults.itemShape(
                             index = 1,
@@ -212,9 +243,9 @@ fun HomeScreen() {
                     }
 
                     SegmentedButton(
-                        selected = difficulty == Difficulty.HARD,
+                        selected = uiState.requestedDifficulty == Difficulty.HARD,
                         onClick = {
-                            difficulty = Difficulty.HARD
+                            onDifficultyChange(Difficulty.HARD)
                         },
                         shape = SegmentedButtonDefaults.itemShape(
                             index = 2,
@@ -228,7 +259,7 @@ fun HomeScreen() {
 
                 Button(
                     onClick = {
-                        // בהמשך נעבור למסך בניית הטיול
+                        onExplore()
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -240,7 +271,7 @@ fun HomeScreen() {
                 }
 
                 Text(
-                    text = "Selected: $selectedStyles",
+                    text = "Selected: ${uiState.selectedStyles}",
                     fontSize = 14.sp,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Left
@@ -251,6 +282,20 @@ fun HomeScreen() {
 }
 
 
+/**
+ * Displays a reusable selectable chip representing a single trip style.
+ *
+ * The component does not manage its own state. Instead, its selected state
+ * is supplied through [isSelected], and click events are reported through
+ * [onClick]. This allows the parent screen and ViewModel to remain responsible
+ * for managing the actual trip-style selection state.
+ *
+ * @param text The text displayed inside the chip.
+ * @param isSelected Indicates whether the trip style is currently selected.
+ * @param onClick Callback invoked when the user presses the chip.
+ * @param modifier Optional [Modifier] used to control the layout and appearance
+ * of the chip.
+ */
 @Composable
 fun TripStyleChip(
     text: String,
@@ -276,6 +321,12 @@ fun TripStyleChip(
 }
 
 
+/**
+ * Preview of [HomeScreen] using a compact Android screen size.
+ *
+ * A default [HomeUiState] and empty callbacks are supplied so that the
+ * screen can be previewed without creating a [HomeViewModel].
+ */
 @Preview(
     showBackground = true,
     widthDp = 360,
@@ -283,10 +334,25 @@ fun TripStyleChip(
 )
 @Composable
 fun HomeScreenSmallPreview() {
-    HomeScreen()
+    HomeScreen(
+        uiState = HomeUiState(),
+        onStyleChange = {},
+        onDifficultyChange = {},
+        onDestinationChange = {},
+        onDurationChange = {},
+        onTravelerChange = {},
+        onBudgetChange = {},
+        onExplore = {}
+    )
 }
 
 
+/**
+ * Preview of [HomeScreen] using a larger Android screen size.
+ *
+ * This preview is used to check how the home screen layout behaves on a
+ * taller and wider device without requiring the application to be run.
+ */
 @Preview(
     showBackground = true,
     widthDp = 412,
@@ -294,5 +360,14 @@ fun HomeScreenSmallPreview() {
 )
 @Composable
 fun HomeScreenLargePreview() {
-    HomeScreen()
+    HomeScreen(
+        uiState = HomeUiState(),
+        onStyleChange = {},
+        onDifficultyChange = {},
+        onDestinationChange = {},
+        onDurationChange = {},
+        onTravelerChange = {},
+        onBudgetChange = {},
+        onExplore = {}
+    )
 }
