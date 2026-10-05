@@ -16,7 +16,8 @@ data class TravelProfile(
     val nightlife: Int,
     val culture: Int,
     val photography: Int,
-    val difficulty: Difficulty
+    val difficulty: Difficulty,
+
 
 
 )

@@ -6,7 +6,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 import androidx.compose.runtime.Composable
-
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.gal.traveldna.data.local.UserPreferencesDataSource
+import com.gal.traveldna.data.repository.ProfileRepository
 
 
 /**
@@ -41,16 +44,27 @@ import androidx.compose.runtime.Composable
  * @param profileViewModel The ViewModel responsible for storing and updating
  * the profile setup state. By default, it is obtained using [viewModel].
  */
+
 @Composable
 fun ProfileSetupRoute(
-    onFinish: () -> Unit,
-    profileViewModel: ProfileViewModel = viewModel()
-){
+    repository: ProfileRepository,
+    onFinish: () -> Unit
+) {
+
+
+
+
+    val factory = remember(repository) {
+        ProfileViewModelFactory(repository)
+    }
+
+    val profileViewModel: ProfileViewModel = viewModel(
+        factory = factory
+    )
 
     val uiState by profileViewModel.uiState.collectAsStateWithLifecycle()
-    when (uiState.currentStep)
-    {
-        1->{
+    when (uiState.currentStep) {
+        1 -> {
             ProfileSetupScreen1(
                 uiState = uiState,
                 onNatureChange = profileViewModel::updateNature,
@@ -64,13 +78,14 @@ fun ProfileSetupRoute(
                 })
 
         }
-        2->{
+
+        2 -> {
             ProfileSetupScreen2(
                 uiState = uiState,
                 onMuseumsChange = profileViewModel::updateMuseum,
-                onBarsChange=profileViewModel::updateBars,
+                onBarsChange = profileViewModel::updateBars,
                 onPhotographyChange = profileViewModel::updatePhotography,
-                onViewPointsChange=profileViewModel::updateViewPoints,
+                onViewPointsChange = profileViewModel::updateViewPoints,
                 onShoppingChange = profileViewModel::updateShopping,
                 onBack = {
                     profileViewModel.updateCurrentStep(1)
@@ -81,28 +96,26 @@ fun ProfileSetupRoute(
 
         }
 
-        3->{
+        3 -> {
             ProfileSetupScreen3(
                 uiState = uiState,
                 onCultureChange = profileViewModel::updateCulture,
-                onRelaxChange=profileViewModel::updateRelax,
+                onRelaxChange = profileViewModel::updateRelax,
                 onAdventureChange = profileViewModel::updateAdventure,
-                onSurpriseChange=profileViewModel::updateSurprise,
+                onSurpriseChange = profileViewModel::updateSurprise,
                 onNightlifeChange = profileViewModel::updateNightLife,
                 onBack = {
                     profileViewModel.updateCurrentStep(2)
                 },
                 onFinish = {
-                    onFinish()
+                    profileViewModel.saveProfile {
+                        onFinish()
+                    }
+
                 })
+
 
         }
 
 
-
-
-
-    }
-
-
-}
+    }}

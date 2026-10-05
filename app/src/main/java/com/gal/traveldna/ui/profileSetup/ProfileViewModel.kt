@@ -1,10 +1,13 @@
 package com.gal.traveldna.ui.profileSetup
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.gal.traveldna.data.repository.ProfileRepository
 import com.gal.traveldna.model.Difficulty
 import com.gal.traveldna.model.TravelProfile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 
 /**
@@ -21,8 +24,9 @@ import kotlinx.coroutines.flow.asStateFlow
  * a final [TravelProfile] object from the values collected during the
  * profile setup questionnaire.
  */
-class ProfileViewModel : ViewModel() {
-
+class ProfileViewModel(
+    private val repository: ProfileRepository
+) : ViewModel() {
     /**
      * Internal mutable state of the profile setup flow.
      *
@@ -258,9 +262,20 @@ class ProfileViewModel : ViewModel() {
             nightlife = state.nightlife,
             culture = state.culture,
             photography = state.photography,
-            difficulty = state.difficulty
+            difficulty = state.difficulty,
+
         )
     }
+
+    fun saveProfile(onSaved: () -> Unit) {
+        val profile = createProfile()
+
+        viewModelScope.launch {
+            repository.saveProfile(profile)
+            onSaved()
+        }
+    }
+
 }
 
 
