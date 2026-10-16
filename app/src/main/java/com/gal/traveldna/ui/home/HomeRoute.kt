@@ -1,5 +1,6 @@
 package com.gal.traveldna.ui.home
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,14 +29,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
  * @param homeViewModel The ViewModel that manages the state and logic of the home screen.
  * By default, it is obtained using [viewModel].
  *
- * @param onExplore Callback triggered when the user chooses to explore or continue
- * with the current trip request. Navigation or trip-building logic can be connected
- * to this callback.
+
  */
 @Composable
 fun HomeRoute(
     homeViewModel: HomeViewModel = viewModel(),
-    onExplore: () -> Unit = {}
+
 ) {
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -47,7 +46,13 @@ fun HomeRoute(
         onDurationChange = homeViewModel::updateDuration,
         onAddTraveler = homeViewModel::addTraveler,
         onBudgetChange = homeViewModel::updateBudget,
-        onExplore = onExplore,
+        onExplore = {
+            val request = homeViewModel.submitTripRequest()
+
+            if (request != null) {
+                Log.d("TripRequest", request.toString())
+            }
+        },
         onRemoveTraveler = homeViewModel::removeTraveler
     )
 }

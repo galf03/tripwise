@@ -36,7 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 fun HomeScreen(
     uiState: HomeUiState,
     onStyleChange: (TripStyle) -> Unit,
-    onDifficultyChange: (Difficulty?) -> Unit,
+    onDifficultyChange: (Difficulty) -> Unit,
     onDestinationChange: (String) -> Unit,
     onDurationChange: (Duration) -> Unit,
     onAddTraveler: (String) -> Unit,

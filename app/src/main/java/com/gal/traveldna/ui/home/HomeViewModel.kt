@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import android.util.Log
 import com.gal.traveldna.model.Traveler
+import com.gal.traveldna.model.TripRequest
 import kotlinx.coroutines.flow.update
 import java.util.UUID
 
@@ -49,6 +50,20 @@ class HomeViewModel: ViewModel() {
      */
     val uiState = _uiState.asStateFlow()
 
+    private fun buildTripRequest(
+        state:HomeUiState): TripRequest{
+    return TripRequest(
+        destination = state.destination,
+        durationMinutes = state.duration.minutes,
+        selectedTripStyle = state.selectedStyles,
+        travelers = state.travelers,
+        budgetLevel = state.budget,
+        difficulty = state.requestedDifficulty
+
+
+    )}
+
+
     /**
      * Toggles the selection state of the provided trip style.
      *
@@ -79,7 +94,7 @@ class HomeViewModel: ViewModel() {
      * @param difficulty The requested [Difficulty], or null if no specific
      * difficulty is selected.
      */
-    fun updateDifficulty(difficulty: Difficulty?){
+    fun updateDifficulty(difficulty: Difficulty){
         _uiState.value = _uiState.value.copy(
             requestedDifficulty=difficulty
         )
@@ -167,6 +182,17 @@ class HomeViewModel: ViewModel() {
      */
     fun updateBudget(budget: Int?){
         _uiState.update { currentState->currentState.copy(budget=budget) }
+
+    }
+    fun submitTripRequest(): TripRequest?{
+        val currentState = uiState.value
+        val canExplore=currentState.canExplore
+        if(canExplore){
+            return buildTripRequest(currentState)
+        }
+        else{
+            return null
+        }
 
     }
 
