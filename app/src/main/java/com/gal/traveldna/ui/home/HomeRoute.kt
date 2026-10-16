@@ -45,8 +45,9 @@ fun HomeRoute(
         onDifficultyChange = homeViewModel::updateDifficulty,
         onDestinationChange = homeViewModel::updateDestination,
         onDurationChange = homeViewModel::updateDuration,
-        onTravelerChange = homeViewModel::addTraveler,
+        onAddTraveler = homeViewModel::addTraveler,
         onBudgetChange = homeViewModel::updateBudget,
-        onExplore = onExplore
+        onExplore = onExplore,
+        onRemoveTraveler = homeViewModel::removeTraveler
     )
 }

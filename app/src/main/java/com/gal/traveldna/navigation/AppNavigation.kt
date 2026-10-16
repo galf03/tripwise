@@ -15,8 +15,8 @@ import com.gal.traveldna.data.repository.ProfileRepository
 import com.gal.traveldna.ui.home.HomeRoute
 import com.gal.traveldna.ui.profileSetup.ProfileSetupRoute
 import kotlinx.coroutines.flow.first
-import android.util.Log
-import kotlinx.coroutines.flow.first
+
+
 
 
 /**

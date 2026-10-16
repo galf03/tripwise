@@ -2,9 +2,14 @@ package com.gal.traveldna.ui.home
 
 import androidx.lifecycle.ViewModel
 import com.gal.traveldna.model.Difficulty
+import com.gal.traveldna.model.Duration
 import com.gal.traveldna.model.TripStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import android.util.Log
+import com.gal.traveldna.model.Traveler
+import kotlinx.coroutines.flow.update
+import java.util.UUID
 
 /**
  * ViewModel responsible for managing the state and user interactions
@@ -90,6 +95,10 @@ class HomeViewModel: ViewModel() {
         _uiState.value = _uiState.value.copy(
             destination = destination
         )
+        Log.d(
+            "TravelDNA",
+            "Destination: ${_uiState.value.destination}"
+        )
     }
 
     /**
@@ -97,39 +106,56 @@ class HomeViewModel: ViewModel() {
      *
      * @param duration The new duration value for the current trip request.
      */
-    fun updateDuration(duration: Int){
+    fun updateDuration(duration: Duration){
         _uiState.value = _uiState.value.copy(
             duration = duration
+        )
+
+        Log.d(
+            "TravelDuration",
+            "duration: ${_uiState.value.duration}"
         )
     }
 
     /**
      * Adds a traveler to the current trip request.
      *
-     * The traveler is added only if the supplied [userId] is not already
-     * present in the current list of travelers.
+     * Creates a traveler with a unique ID and the provided name.
+     * Travelers may have the same name because each has a unique ID.
+     * Blank names are not allowed.
      *
-     * @param userId The unique identifier of the traveler to add.
+     * @param name The name of the traveler to add.
      */
-    fun addTraveler(userId: String){
-        val travelers=_uiState.value.travelerIds
-        if(userId !in travelers){
-            _uiState.value = _uiState.value.copy(
-                travelerIds=travelers+userId
+    fun addTraveler(name: String) {
+        val cleanTraveler = name.trim()
+
+        if (cleanTraveler.isBlank()) return
+
+        val newTraveler = Traveler(
+            id = UUID.randomUUID().toString(),
+            name = cleanTraveler
+        )
+
+        _uiState.update { currentState ->
+            currentState.copy(
+                travelers = currentState.travelers + newTraveler
             )
-        }}
+        }
+    }
 
     /**
      * Removes a traveler from the current trip request.
      *
-     * @param userId The unique identifier of the traveler to remove.
+     * @param id The unique identifier of the traveler to remove.
      */
-    fun removeTraveler(userId: String) {
-        val travelers = _uiState.value.travelerIds
-
-        _uiState.value = _uiState.value.copy(
-            travelerIds = travelers - userId
-        )
+    fun removeTraveler(id: String) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                travelers = currentState.travelers.filter {
+                    it.id != id
+                }
+            )
+        }
     }
 
     /**
@@ -140,9 +166,8 @@ class HomeViewModel: ViewModel() {
      * @param budget The new budget value, or null if no budget is defined.
      */
     fun updateBudget(budget: Int?){
-        _uiState.value = _uiState.value.copy(
-            budget = budget
-        )
+        _uiState.update { currentState->currentState.copy(budget=budget) }
+
     }
 
 }
