@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gal.traveldna.data.repository.TripRepository
 
 /**
  * Connects the [HomeViewModel] to the [HomeScreen].
@@ -14,29 +15,22 @@ import androidx.lifecycle.viewmodel.compose.viewModel
  * [collectAsStateWithLifecycle], and passes that state to [HomeScreen].
  *
  * It also connects user actions from the UI to the corresponding functions
- * in [HomeViewModel], including:
+ * in [HomeViewModel]. When a valid trip request is submitted, the request is
+ * stored in [tripRepository] before navigation continues.
  *
- * - Changing the selected trip styles.
- * - Changing the requested difficulty.
- * - Updating the destination.
- * - Updating the trip duration.
- * - Adding travelers.
- * - Updating the budget.
- *
- * The [HomeScreen] itself does not directly interact with the ViewModel.
- * Instead, it receives the current state and callback functions from this route.
- *
+ * @param tripRepository Repository used to keep the current trip request.
+ * @param onExplore Callback invoked after a valid trip request is created and stored.
  * @param homeViewModel The ViewModel that manages the state and logic of the home screen.
- * By default, it is obtained using [viewModel].
- *
-
  */
 @Composable
 fun HomeRoute(
-    homeViewModel: HomeViewModel = viewModel(),
-
+    tripRepository: TripRepository,
+    onExplore: () -> Unit,
+    homeViewModel: HomeViewModel = viewModel()
 ) {
-    val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+
+    val uiState by
+    homeViewModel.uiState.collectAsStateWithLifecycle()
 
     HomeScreen(
         uiState = uiState,
@@ -46,13 +40,28 @@ fun HomeRoute(
         onDurationChange = homeViewModel::updateDuration,
         onAddTraveler = homeViewModel::addTraveler,
         onBudgetChange = homeViewModel::updateBudget,
+
         onExplore = {
-            val request = homeViewModel.submitTripRequest()
+
+            val request =
+                homeViewModel.submitTripRequest()
 
             if (request != null) {
-                Log.d("TripRequest", request.toString())
+
+                tripRepository.saveTripRequest(
+                    request
+                )
+
+                Log.d(
+                    "TripRequest",
+                    request.toString()
+                )
+
+                onExplore()
             }
         },
-        onRemoveTraveler = homeViewModel::removeTraveler
+
+        onRemoveTraveler =
+            homeViewModel::removeTraveler
     )
 }

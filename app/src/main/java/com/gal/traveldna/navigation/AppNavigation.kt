@@ -12,11 +12,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.gal.traveldna.data.local.UserPreferencesDataSource
 import com.gal.traveldna.data.repository.ProfileRepository
+import com.gal.traveldna.data.repository.TripRepository
 import com.gal.traveldna.ui.home.HomeRoute
 import com.gal.traveldna.ui.profileSetup.ProfileSetupRoute
+import com.gal.traveldna.ui.tripPlanning.TripPlanningRoute
 import kotlinx.coroutines.flow.first
-
-
 
 
 /**
@@ -28,6 +28,11 @@ private const val PROFILE_SETUP = "profile_setup"
  * Navigation route used for the main home screen of the application.
  */
 private const val HOME = "home"
+
+/**
+ * Navigation route used for the trip planning screen.
+ */
+private const val TRIP_PLANNING = "trip_planning"
 
 
 /**
@@ -47,26 +52,28 @@ fun AppNavigation() {
 
     val context = LocalContext.current.applicationContext
 
-    val repository = remember {
+    val profileRepository = remember {
         ProfileRepository(
             UserPreferencesDataSource(context)
         )
     }
 
+    val tripRepository = remember {
+        TripRepository()
+    }
 
-    // null = עדיין לא קראנו את DataStore
+
+    // null = DataStore has not been read yet
     var startDestination by remember {
         mutableStateOf<String?>(null)
     }
 
 
-    // קורא פעם אחת האם המשתמש כבר סיים onboarding
-    LaunchedEffect(repository) {
+    // Checks once whether the user has already completed onboarding
+    LaunchedEffect(profileRepository) {
 
         val onboardingCompleted =
-            repository.onboardingCompletedFlow.first()
-
-
+            profileRepository.onboardingCompletedFlow.first()
 
         startDestination =
             if (onboardingCompleted) {
@@ -77,7 +84,7 @@ fun AppNavigation() {
     }
 
 
-    // כל עוד DataStore עדיין נטען, לא יוצרים NavHost
+    // Do not create the NavHost until DataStore has been read
     if (startDestination == null) {
         return
     }
@@ -91,7 +98,7 @@ fun AppNavigation() {
         composable(PROFILE_SETUP) {
 
             ProfileSetupRoute(
-                repository = repository,
+                repository = profileRepository,
                 onFinish = {
 
                     navController.navigate(HOME) {
@@ -109,7 +116,20 @@ fun AppNavigation() {
 
         composable(HOME) {
 
-            HomeRoute()
+            HomeRoute(
+                tripRepository = tripRepository,
+                onExplore = {
+                    navController.navigate(TRIP_PLANNING)
+                }
+            )
+        }
+
+
+        composable(TRIP_PLANNING) {
+
+            TripPlanningRoute(
+                tripRepository = tripRepository
+            )
         }
     }
 }
