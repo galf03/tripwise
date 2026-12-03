@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TravelDNA"
+rootProject.name = "Tripwise"
 include(":app")

@@ -29,7 +29,7 @@ import com.gal.traveldna.model.Difficulty
 
 
 /**
- * Displays the first step of the TravelDNA profile setup questionnaire.
+ * Displays the first step of the Tripwise profile setup questionnaire.
  *
  * This screen collects the user's initial travel preferences for nature,
  * hiking, water, food, history, and preferred trip difficulty.

@@ -69,7 +69,7 @@ fun HomeScreen(
                 horizontalAlignment = Alignment.Start
             ) {
                 Text(
-                    text = "TravelDNA",
+                    text = "Tripwise",
                     fontSize = 30.sp,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Left

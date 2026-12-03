@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.first
 
 
 /**
- * Navigation route used for the initial TravelDNA profile setup flow.
+ * Navigation route used for the initial Tripwise profile setup flow.
  */
 private const val PROFILE_SETUP = "profile_setup"
 
@@ -36,7 +36,7 @@ private const val TRIP_PLANNING = "trip_planning"
 
 
 /**
- * Defines the main navigation flow of the TravelDNA application.
+ * Defines the main navigation flow of the Tripwise application.
  *
  * This composable creates and manages the application's NavController
  * and determines whether the user should start at the profile setup flow
