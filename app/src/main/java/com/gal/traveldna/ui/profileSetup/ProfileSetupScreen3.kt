@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 
 
 /**
- * Displays the third and final step of the TravelDNA profile setup questionnaire.
+ * Displays the third and final step of the Tripwise profile setup questionnaire.
  *
  * This screen collects the user's preferences for culture, relaxation,
  * adventure, surprise, and nightlife.

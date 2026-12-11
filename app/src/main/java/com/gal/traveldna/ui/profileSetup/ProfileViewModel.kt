@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 
 /**
  * ViewModel responsible for managing the state and user interactions
- * of the TravelDNA profile setup flow.
+ * of the Tripwise profile setup flow.
  *
  * The ViewModel stores the current [ProfileUiState] inside a [MutableStateFlow]
  * and exposes it as a read-only StateFlow through [uiState].

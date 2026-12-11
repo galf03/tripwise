@@ -16,7 +16,7 @@ import com.gal.traveldna.data.repository.ProfileRepository
  * Connects the profile setup flow to [ProfileViewModel].
  *
  * This composable acts as the state and event-handling layer for the
- * TravelDNA onboarding questionnaire.
+ * Tripwise onboarding questionnaire.
  *
  * It observes the current [ProfileUiState] from [ProfileViewModel] using
  * [collectAsStateWithLifecycle] and decides which profile setup screen

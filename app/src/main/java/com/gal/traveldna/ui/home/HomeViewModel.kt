@@ -14,7 +14,7 @@ import java.util.UUID
 
 /**
  * ViewModel responsible for managing the state and user interactions
- * of the TravelDNA home screen.
+ * of the Tripwise home screen.
  *
  * The ViewModel stores the current [HomeUiState] inside a [MutableStateFlow]
  * and exposes it as a read-only StateFlow through [uiState].
@@ -111,7 +111,7 @@ class HomeViewModel: ViewModel() {
             destination = destination
         )
         Log.d(
-            "TravelDNA",
+            "Tripwise",
             "Destination: ${_uiState.value.destination}"
         )
     }

@@ -1,6 +1,6 @@
-# TravelDNA Backend
+# Tripwise Backend
 
-FastAPI backend for the TravelDNA / Tripwise project.
+FastAPI backend for Tripwise (formerly TravelDNA).
 
 ## Install dependencies
 

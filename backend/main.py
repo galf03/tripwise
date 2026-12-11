@@ -5,7 +5,7 @@ from models import RecommendationResponse, TripRequest
 from ranking import recommend
 
 app = FastAPI(
-    title="TravelDNA Backend",
+    title="Tripwise Backend",
     version="0.2.0"
 )
 
