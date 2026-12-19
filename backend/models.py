@@ -38,6 +38,7 @@ class Attraction(BaseModel):
     # Everything below is nullable: a real provider (Google / OSM) will not
     # always give us these fields, and the ranking must survive that.
     categories: List[str] = Field(default_factory=list)
+    types: List[str] = Field(default_factory=list)  # raw Google place types
     rating: Optional[float] = None              # 1.0 - 5.0
     visit_duration_min: Optional[int] = None    # typical visit length
     price_ils: Optional[float] = None           # per person, 0 = free
