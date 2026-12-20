@@ -1,5 +1,11 @@
 # Tripwise
 
+[![Backend tests](https://github.com/galf03/tripwise/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/galf03/tripwise/actions/workflows/backend-tests.yml)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
+![Python](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white)
+![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **A personal trip-planning engine: tell it where you are, how much time you have and what you like, and it recommends places that fit you, with a reason for every pick.**
 
 Two people asking for "four hours in Jerusalem" should not get the same answer. Tripwise combines a persistent traveler profile with the request of the day, filters out what can't work, ranks what's left, and explains each recommendation.
@@ -133,3 +139,9 @@ backend/                 FastAPI service
 ---
 
 *Formerly TravelDNA. The Android package is still `com.gal.traveldna`; renaming it would reinstall the app and drop saved profiles, so it is left for a later release.*
+
+---
+
+## License
+
+[MIT](LICENSE)
