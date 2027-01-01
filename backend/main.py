@@ -1,5 +1,4 @@
 from fastapi import FastAPI, HTTPException
-from mock_data import load_mock_attractions
 from models import RecommendationResponse, TripRequest
 from ranking import recommend
 from google_places import ProviderBadResponse, ProviderUnavailable, search_places
@@ -29,10 +28,16 @@ def search_attractions(query: str):
 
 @app.post("/recommendations", response_model=RecommendationResponse)
 def get_recommendations(request: TripRequest):
-    # MVP: Jerusalem demo data only, whatever destination was typed.
-    results = recommend(load_mock_attractions(), request)
+    query = f"tourist attractions in {request.destination}"
+    try:
+        attractions = search_places(query)
+    except ProviderUnavailable as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    except ProviderBadResponse as e:
+        raise HTTPException(status_code=502, detail=str(e))
+    results = recommend(attractions, request)
     return RecommendationResponse(
         destination=request.destination,
-        data_source="mock",
+        data_source="google",
         results=results,
     )
