@@ -18,8 +18,8 @@ Android, ML, סוכן AI והנדסת backend. מבוסס על "תוכנית ע�
 - אחרי כל משימה, שאל אותי שאלה אחת לבדיקת הבנה.
 
 ## מצב נוכחי (main)
-- Backend: /health, /attractions/search (Google Places), POST /recommendations על נתוני
-  mock של ירושלים. ranking.py (סינון, ציון משוקלל, הסברים, גיוון) עם 35 בדיקות pytest.
+- Backend: /health, /attractions/search (Google Places; כשל ספק מחזיר 503/502), POST /recommendations על נתוני
+  mock של ירושלים. ranking.py (סינון, ציון משוקלל, הסברים, גיוון) עם 41 בדיקות pytest.
 - מיפוי types של Google לקטגוריות שלנו קיים ונבדק.
 - GitHub Actions מריץ pytest בכל push ו-PR ל-backend. רישיון MIT, README עם badges.
 - Android: שאלון פרופיל (TravelProfile, 15 תחומים, DataStore), מסך בית ומסך תכנון על mock.
@@ -54,8 +54,6 @@ Android, ML, סוכן AI והנדסת backend. מבוסס על "תוכנית ע�
    place_id, ושמירה של שאר התוכן מוגבלת. כנראה: place_id, פרופילים, מסלולים, לוגים ותוצאות בדיקה.
 
 ## בעיות פתוחות בקוד הקיים
-- google_places.py: RuntimeError בזמן import כשאין מפתח (כרגע עקוף ב-import בתוך
-  ה-endpoint), וכשל ספק מוחזר כ-500 במקום 502/503.
 - משך ביקור לא ידוע: ברירת מחדל 60 דק'. הוחלט: הערכה לפי קטגוריה לחישוב בלבד;
   visit_duration_min נשאר None ולא מוצג כעובדה. נדרש לסוכן ול-validator.
 
