@@ -41,13 +41,32 @@ def test_recommendations_returns_scored_results(monkeypatch):
     response = client.post("/recommendations", json=body)
     assert response.status_code == 200
     data = response.json()
-    assert queries == ["tourist attractions in Jerusalem"]
+    assert queries == ["museums and historical sites in Jerusalem"]
     assert data["data_source"] == "google"
     assert 1 <= len(data["results"]) <= 3
     for rec in data["results"]:
         assert 0 <= rec["score"] <= 1
         assert rec["reasons"]
         assert rec["attraction"]["source"] == "mock"
+
+
+def test_one_search_per_style_and_no_duplicate_places(monkeypatch):
+    mock = load_mock_attractions()
+    queries = []
+
+    def fake_search_places(query):
+        queries.append(query)
+        return mock  # every search finds the same places
+
+    monkeypatch.setattr(main, "search_places", fake_search_places)
+    body = {"destination": "Tel Aviv", "duration_minutes": 480,
+            "styles": ["WATER", "CULTURE"], "top_k": 20}
+    response = client.post("/recommendations", json=body)
+    assert response.status_code == 200
+    assert queries == ["beaches and lakes in Tel Aviv",
+                       "museums and historical sites in Tel Aviv"]
+    ids = [rec["attraction"]["id"] for rec in response.json()["results"]]
+    assert len(ids) == len(set(ids))
 
 
 def test_recommendations_provider_down_returns_503(monkeypatch):
