@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 from models import Attraction
 
 
+
 load_dotenv(Path(__file__).with_name(".env"))
 
 class ProviderError(Exception):
