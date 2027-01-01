@@ -122,7 +122,7 @@ def search_places(text_query: str):
 
     api_key = os.getenv("GOOGLE_PLACES_API_KEY")
     if not api_key:
-        ProviderError(RuntimeError("Missing GOOGLE_PLACES_API_KEY in .env"))
+        raise ProviderError(RuntimeError("Missing GOOGLE_PLACES_API_KEY in .env"))
     url = "https://places.googleapis.com/v1/places:searchText"
 
     headers = {
