@@ -20,9 +20,19 @@ load_dotenv(Path(__file__).with_name(".env"))
 class ProviderError(Exception):
     """Google Places could not give us an answer."""
 
+
+
+
+class ProviderUnavailable(ProviderError):
+    """We could not reach Google (timeout, no network, no API key)."""
+
+class ProviderBadResponse(ProviderError):
+    """Google answered with an error status (bad key, quota...)."""
+
 # Google place type -> our category (the categories in ranking.STYLE_CATEGORIES).
 # Types that are not listed here are ignored.
 # Full list: https://developers.google.com/maps/documentation/places/web-service/place-types
+
 GOOGLE_TYPE_TO_CATEGORY = {
     # WATER
     "beach": "WATER",
@@ -116,13 +126,12 @@ def search_places(text_query: str):
     Returns up to 20 results (Google's maximum per request). Only the fields
     in X-Goog-FieldMask are returned by Google.
 
-    Raises httpx.HTTPStatusError if Google answers with an error status, and
-    another httpx.HTTPError if the request itself fails (e.g. timeout).
-    """
+    Raises ProviderUnavailable if there is no API key or Google can't be reached,
+    and ProviderBadResponse if Google answers with an error status
 
     api_key = os.getenv("GOOGLE_PLACES_API_KEY")
     if not api_key:
-        raise ProviderError(RuntimeError("Missing GOOGLE_PLACES_API_KEY in .env"))
+        raise ProviderUnavailable("Missing GOOGLE_PLACES_API_KEY in .env")
     url = "https://places.googleapis.com/v1/places:searchText"
 
     headers = {
@@ -142,16 +151,22 @@ def search_places(text_query: str):
         "textQuery": text_query,
         "pageSize": 20,
     }
-    response = httpx.post(
+    try:
+        response = httpx.post(
         url,
         headers=headers,
         json=body,
         timeout=15.0,
-    )
+        )
 
-    print("Status code:", response.status_code)
+        print("Status code:", response.status_code)
 
-    response.raise_for_status()
+        response.raise_for_status()
+    except httpx.HTTPStatusError as e:
+        raise ProviderBadResponse(f"Google returned {e.response.status_code}") from e
+
+    except httpx.RequestError as e:
+        raise ProviderUnavailable(f"Could not reach Google: {e}") from e
 
     data = response.json()
     google_places = data.get("places", [])
