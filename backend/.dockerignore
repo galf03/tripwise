@@ -1,0 +1,8 @@
+# Secrets never go into the image: the key is passed at run time.
+.env
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/

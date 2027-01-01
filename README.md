@@ -97,19 +97,30 @@ Differentiators planned beyond the core: **Surprise slider** (how much discovery
 
 ## Run it locally
 
-### Backend
+### Backend with Docker (API + PostgreSQL)
+
+```bash
+cp backend/.env.example backend/.env   # then put your Google Places key in it
+docker compose up --build
+```
+
+Open http://127.0.0.1:8000/docs to try every endpoint. PostgreSQL starts next to the API with the schema from [`db/init.sql`](db/init.sql) (design: [`docs/database.md`](docs/database.md)), reachable from your machine on port 5433. The API does not use the database yet.
+
+Without a key the server still starts, but Google calls (`/attractions/search`, `POST /recommendations`) return 503.
+
+```bash
+docker compose exec api python -m pytest   # 43 tests, no network needed
+docker compose down                        # stop; add -v to also delete the database
+```
+
+### Backend without Docker
 
 ```bash
 cd backend
 python -m pip install -r requirements.txt
 cp .env.example .env          # then put your Google Places key in .env
 uvicorn main:app --reload
-```
-
-Open http://127.0.0.1:8000/docs to try every endpoint. `POST /recommendations` works without a key, on the mock dataset.
-
-```bash
-python -m pytest              # 35 tests, no network needed
+python -m pytest
 ```
 
 ### Android
@@ -134,6 +145,10 @@ backend/                 FastAPI service
   google_places.py       Google Places adapter
   data/                  mock dataset
   tests/                 pytest suite
+  Dockerfile             image of the API
+db/init.sql              PostgreSQL schema, loaded on first start
+docs/database.md         schema design and what is stored from Google
+docker-compose.yml       API + PostgreSQL for local development
 ```
 
 ---

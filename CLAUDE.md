@@ -24,7 +24,8 @@ Android, ML, סוכן AI והנדסת backend. מבוסס על "תוכנית ע�
 - GitHub Actions מריץ pytest בכל push ו-PR ל-backend. רישיון MIT, README עם badges.
 - Android: שאלון פרופיל (TravelProfile, 15 תחומים, DataStore), מסך בית ומסך תכנון על mock.
   עדיין לא מחובר לשרת.
-- עדיין אין: PostgreSQL, Docker, מודל פרופיל, Group DNA, סוכן LLM, validator, סט בדיקות, deploy.
+- Docker Compose מרים api ו-postgres 16 (פורט 5433 במחשב), עם הסכמה מ-db/init.sql. ה-API עוד לא מתחבר ל-DB.
+- עדיין אין: קוד שקורא או כותב ל-DB, מודל פרופיל, Group DNA, סוכן LLM, validator, סט בדיקות, deploy.
 
 ## החלטות (ינואר 2027)
 ההבדלים מהמסמך "תוכנית עבודה – Tripwise":
