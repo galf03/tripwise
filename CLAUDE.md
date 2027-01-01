@@ -18,8 +18,8 @@ Android, ML, סוכן AI והנדסת backend. מבוסס על "תוכנית ע�
 - אחרי כל משימה, שאל אותי שאלה אחת לבדיקת הבנה.
 
 ## מצב נוכחי (main)
-- Backend: /health, /attractions/search (Google Places; כשל ספק מחזיר 503/502), POST /recommendations על נתוני
-  mock של ירושלים. ranking.py (סינון, ציון משוקלל, הסברים, גיוון) עם 41 בדיקות pytest.
+- Backend: /health, /attractions/search (Google Places; כשל ספק מחזיר 503/502), POST /recommendations מושך מקומות מ-Google לפי
+  היעד (mock של ירושלים משמש רק בבדיקות). ranking.py (סינון, ציון משוקלל, הסברים, גיוון) עם 42 בדיקות pytest.
 - מיפוי types של Google לקטגוריות שלנו קיים ונבדק.
 - GitHub Actions מריץ pytest בכל push ו-PR ל-backend. רישיון MIT, README עם badges.
 - Android: שאלון פרופיל (TravelProfile, 15 תחומים, DataStore), מסך בית ומסך תכנון על mock.
