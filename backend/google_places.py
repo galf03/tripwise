@@ -127,7 +127,8 @@ def search_places(text_query: str):
     in X-Goog-FieldMask are returned by Google.
 
     Raises ProviderUnavailable if there is no API key or Google can't be reached,
-    and ProviderBadResponse if Google answers with an error status
+    and ProviderBadResponse if Google answers with an error status.
+    """
 
     api_key = os.getenv("GOOGLE_PLACES_API_KEY")
     if not api_key:
