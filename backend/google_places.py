@@ -17,9 +17,8 @@ from models import Attraction
 
 load_dotenv(Path(__file__).with_name(".env"))
 
-api_key = os.getenv("GOOGLE_PLACES_API_KEY")
-if not api_key:
-    raise RuntimeError("Missing GOOGLE_PLACES_API_KEY in .env")
+class ProviderError(Exception):
+    """Google Places could not give us an answer."""
 
 # Google place type -> our category (the categories in ranking.STYLE_CATEGORIES).
 # Types that are not listed here are ignored.
@@ -120,6 +119,10 @@ def search_places(text_query: str):
     Raises httpx.HTTPStatusError if Google answers with an error status, and
     another httpx.HTTPError if the request itself fails (e.g. timeout).
     """
+
+    api_key = os.getenv("GOOGLE_PLACES_API_KEY")
+    if not api_key:
+        ProviderError(RuntimeError("Missing GOOGLE_PLACES_API_KEY in .env"))
     url = "https://places.googleapis.com/v1/places:searchText"
 
     headers = {
